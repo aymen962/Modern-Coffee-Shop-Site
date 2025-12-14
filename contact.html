@@ -82,5 +82,14 @@
         </div>
     </footer>
 
+    <script>
+        const form = document.getElementById('contact-form');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault(); // prevent actual submission
+            alert('Thank you! Your message has been sent.');
+            form.reset(); // clear form
+        });
+    </script>
 </body>
 </html>

@@ -30,38 +30,110 @@
                         <button class="filter-btn" data-category="pastries">Pastries</button>
                         <button class="filter-btn" data-category="sandwiches">Sandwiches</button>
                     </div>
-
-                    <div class="sorting-options">
-                        <label for="sort-by">Sort By:</label>
-                        <select id="sort-by">
-                            <option value="price-asc">Price: Low to High</option>
-                            <option value="price-desc">Price: High to Low</option>
-                            <option value="popular">Popularity</option>
-                        </select>
-                    </div>
                 </div>
 
                 <div class="product-list" id="product-list-container">
+
+                    <!-- Product cards pre-built in HTML -->
+
+                    <div class="product-card" data-category="drinks" data-id="1">
+                        <img src="images/Classic.jpg" alt="Classic Latte">
+                        <div class="card-info">
+                            <h3>Classic Latte</h3>
+                            <p>Perfectly balanced classic with steamed milk.</p>
+                            <span class="price">$4.50</span>
+                            <button class="add-to-cart-btn" data-id="1">Add to Cart</button>
+                        </div>
                     </div>
+
+                    <div class="product-card" data-category="pastries" data-id="2">
+                        <img src="images/Fresh Croissant.jpg" alt="Fresh Croissant">
+                        <div class="card-info">
+                            <h3>Fresh Croissant</h3>
+                            <p>Flaky, buttery, and baked fresh every morning.</p>
+                            <span class="price">$3.50</span>
+                            <button class="add-to-cart-btn" data-id="2">Add to Cart</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="sandwiches" data-id="3">
+                        <img src="images/Vegan.jpg" alt="Vegan Sandwich">
+                        <div class="card-info">
+                            <h3>Vegan Sandwich</h3>
+                            <p>Grilled vegetables, hummus, and greens on sourdough.</p>
+                            <span class="price">$8.00</span>
+                            <button class="add-to-cart-btn" data-id="3">Add to Cart</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="drinks" data-id="4">
+                        <img src="images/Americano.jpg" alt="Americano">
+                        <div class="card-info">
+                            <h3>Americano</h3>
+                            <p>Simple, strong, and full of flavor.</p>
+                            <span class="price">$3.00</span>
+                            <button class="add-to-cart-btn" data-id="4">Add to Cart</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="pastries" data-id="5">
+                        <img src="images/Chocolate.jpg" alt="Chocolate Muffin">
+                        <div class="card-info">
+                            <h3>Chocolate Muffin</h3>
+                            <p>Moist muffin with chocolate chips.</p>
+                            <span class="price">$4.00</span>
+                            <button class="add-to-cart-btn" data-id="5">Add to Cart</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="sandwiches" data-id="6">
+                        <img src="images/Breakfast.jpg" alt="Breakfast Wrap">
+                        <div class="card-info">
+                            <h3>Breakfast Wrap</h3>
+                            <p>Eggs, cheese, spinach, chili sauce.</p>
+                            <span class="price">$7.50</span>
+                            <button class="add-to-cart-btn" data-id="6">Add to Cart</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="drinks" data-id="7">
+                        <img src="images/Espresso Doble.jpg" alt="Espresso Doble">
+                        <div class="card-info">
+                            <h3>Espresso Doble</h3>
+                            <p>Strong double espresso shot.</p>
+                            <span class="price">$3.50</span>
+                            <button class="add-to-cart-btn" data-id="7">Add to Cart</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="pastries" data-id="8">
+                        <img src="images/Almond Turnover.jpg" alt="Almond Turnover">
+                        <div class="card-info">
+                            <h3>Almond Turnover</h3>
+                            <p>Pastry filled with almond paste.</p>
+                            <span class="price">$4.25</span>
+                            <button class="add-to-cart-btn" data-id="8">Add to Cart</button>
+                        </div>
+                    </div>
+
+                </div>
             </section>
             
             <aside class="order-cart">
                 <h2 class="cart-title">🛒 Your Ticket to Great Taste</h2>
                 <div id="cart-items-list" class="cart-items-list">
                     <p class="empty-cart-message">Your cart is empty. Start adding items!</p>
-                    </div>
+                </div>
 
                 <div class="cart-summary">
-                    <p>Subtotal: $<span id="cart-subtotal">0.00</span></p>
-                    <p class="tax">Tax (5%): $<span id="cart-tax">0.00</span></p>
-                    <h3 class="cart-total-final">Total: $<span id="cart-total">0.00</span></h3>
+                    <p>Total: $<span id="cart-total">0.00</span></p>
                     <button class="cta-button checkout-btn" disabled>Proceed to Checkout</button>
                 </div>
             </aside>
         </div>
     </main>
 
-   <footer class="main-footer">
+    <footer class="main-footer">
         <div class="footer-content">
             <div class="contact-info">
                 <h4>Find Us Near Camp Nou</h4>
