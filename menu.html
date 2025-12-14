@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu | Blaugrana Coffee 1899</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;700&family=Roboto:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo">Blaugrana Coffee 1899</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="menu.html" class="active">Menu</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <main class="menu-page">
+        <h1 class="page-title">Our Culinary Line-up</h1>
+
+        <div class="menu-content-wrapper"> 
+            
+            <section class="menu-main">
+                <div class="menu-controls">
+                    <div class="filter-buttons" id="category-filter">
+                        <button class="filter-btn active" data-category="all">All Items</button>
+                        <button class="filter-btn" data-category="drinks">Hot Drinks</button>
+                        <button class="filter-btn" data-category="pastries">Pastries</button>
+                        <button class="filter-btn" data-category="sandwiches">Sandwiches</button>
+                    </div>
+
+                    <div class="sorting-options">
+                        <label for="sort-by">Sort By:</label>
+                        <select id="sort-by">
+                            <option value="price-asc">Price: Low to High</option>
+                            <option value="price-desc">Price: High to Low</option>
+                            <option value="popular">Popularity</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="product-list" id="product-list-container">
+                    </div>
+            </section>
+            
+            <aside class="order-cart">
+                <h2 class="cart-title">🛒 Your Ticket to Great Taste</h2>
+                <div id="cart-items-list" class="cart-items-list">
+                    <p class="empty-cart-message">Your cart is empty. Start adding items!</p>
+                    </div>
+
+                <div class="cart-summary">
+                    <p>Subtotal: $<span id="cart-subtotal">0.00</span></p>
+                    <p class="tax">Tax (5%): $<span id="cart-tax">0.00</span></p>
+                    <h3 class="cart-total-final">Total: $<span id="cart-total">0.00</span></h3>
+                    <button class="cta-button checkout-btn" disabled>Proceed to Checkout</button>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+   <footer class="main-footer">
+        <div class="footer-content">
+            <div class="contact-info">
+                <h4>Find Us Near Camp Nou</h4>
+                <p>Email: <a href="hello@blaugrana1899.com">hello@blaugrana1899.com</a></p>
+                <p>Phone: +216 26 931 866</p>
+            </div>
+            <div class="opening-hours">
+                <h4>Hours</h4>
+                <p>Match Days: Open 5 hours before kick-off</p>
+                <p>Non-Match Days: 8:00 AM - 7:00 PM</p>
+            </div>
+            <div class="social-links">
+                <h4>Connect</h4>
+                <a href="https://www.facebook.com/fcbarcelona/" class="social-icon">Facebook</a>
+                <a href="https://www.facebook.com/fcbarcelona/" class="social-icon">Instagram</a>
+                <a href="https://www.facebook.com/fcbarcelona/" class="social-icon">Twitter</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

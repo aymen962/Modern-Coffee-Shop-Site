@@ -1,0 +1,641 @@
+/* ====================================
+   1. GLOBAL & RESET STYLES
+   ==================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Color Palette: Blaugrana Theme */
+    --primary-color: #82204A;     /* Deep Red / Garnet (GRANA - Main Accent) */
+    --secondary-color: #192A56;   /* Dark Blue / Navy (BLAU - Secondary Accent / Dark Text) */
+    --background-light: #F5F5F5;  /* Off-White / Light Background */
+    --text-dark: #192A56;         /* Dark Text (Navy) */
+    --text-light: #fff;           /* White Text */
+    --shadow-light: rgba(0, 0, 0, 0.08);
+    --shadow-card: rgba(0, 0, 0, 0.1);
+    /* Simple font definitions for this project */
+    --font-heading: sans-serif; 
+    --font-body: sans-serif;
+}
+
+body {
+    font-family: var(--font-body);
+    line-height: 1.6;
+    color: var(--text-dark);
+    background-color: var(--background-light); /* Off-White Background */
+}
+
+a {
+    color: var(--secondary-color); /* Links are Navy Blue */
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--primary-color); /* Hover is Deep Red */
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    margin-bottom: 0.8em;
+    color: var(--secondary-color); /* Headings are Navy Blue */
+}
+
+.title, .page-title {
+    font-size: 2.5em;
+    text-align: center;
+    margin-bottom: 1.5em;
+}
+
+/* Reusable CTA Button Style */
+.cta-button {
+    display: inline-block;
+    background-color: var(--primary-color); /* Deep Red Button */
+    color: var(--text-light);
+    padding: 10px 25px;
+    border-radius: 5px;
+    border: none;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.cta-button:hover {
+    background-color: var(--secondary-color); /* Navy Blue on hover */
+    transform: translateY(-2px);
+    color: var(--text-light);
+}
+
+main {
+    padding-top: 60px; /* Space for fixed header */
+}
+
+
+/* ====================================
+   2. HEADER & NAVIGATION
+   ==================================== */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background-color: var(--text-light); /* White/Light background for header */
+    box-shadow: 0 2px 4px var(--shadow-light);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.5em;
+    color: var(--text-dark); /* Navy Blue for Logo Text */
+}
+
+nav a {
+    margin-left: 20px;
+    font-weight: 500;
+    padding: 5px 0;
+    position: relative;
+    color: var(--text-dark); /* Navy Blue for Links */
+}
+
+nav a:hover, nav a.active {
+    color: var(--primary-color); /* Deep Red on hover/active */
+}
+
+/* Underline effect for modern navigation */
+nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    display: block;
+    margin-top: 5px;
+    right: 0;
+    background: var(--primary-color); /* Deep Red Underline */
+    transition: width 0.3s ease;
+}
+
+nav a:hover::after, nav a.active::after {
+    width: 100%;
+    left: 0;
+}
+
+
+/* ====================================
+   3. HOME PAGE (index.html)
+   ==================================== */
+
+/* Static Hero Banner */
+.hero-banner {
+    height: 85vh;
+    overflow: hidden;
+    position: relative;
+    display: flex; 
+    justify-content: center;
+    align-items: center;
+    background-size: cover;
+    background-position: center;
+    transition: none; 
+}
+
+.slogan {
+    font-size: 4em;
+    color: var(--text-light);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    padding: 20px;
+    text-align: center;
+}
+
+
+/* Café Presentation Section (Flexbox) */
+.cafe-presentation {
+    display: flex;
+    gap: 40px;
+    padding: 80px 5%;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.cafe-presentation .text-content {
+    flex: 1;
+}
+
+.cafe-presentation .image-content {
+    flex: 1;
+}
+
+.cafe-presentation img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px var(--shadow-card);
+}
+
+/* Café Values Section (Grid Layout) */
+.cafe-values {
+    padding: 80px 5%;
+    text-align: center;
+    background-color: var(--text-light); /* White background */
+}
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.value-card {
+    padding: 30px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: var(--background-light); /* Off-White card background */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.value-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px var(--shadow-card);
+}
+
+.value-card .icon {
+    font-size: 2.5em;
+    display: block;
+    margin-bottom: 10px;
+}
+
+/* ====================================
+   4. MENU PAGE (menu.html)
+   ==================================== */
+.menu-page {
+    padding: 80px 5% 50px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.menu-content-wrapper {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start; /* Aligns content to the top */
+}
+
+.menu-main {
+    flex-grow: 1;
+}
+
+/* Menu Controls (Filter & Sort) */
+.menu-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding: 15px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.filter-buttons .filter-btn {
+    background: none;
+    border: 1px solid var(--secondary-color);
+    color: var(--secondary-color);
+    padding: 8px 15px;
+    margin-right: 10px;
+    cursor: pointer;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+.filter-buttons .filter-btn.active, .filter-buttons .filter-btn:hover {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    border-color: var(--primary-color);
+}
+
+.sorting-options label {
+    font-weight: 500;
+    margin-right: 10px;
+}
+
+.sorting-options select {
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+/* Product List (Grid Layout) */
+.product-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.product-card {
+    background-color: var(--text-light);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px var(--shadow-card);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    cursor: pointer;
+    position: relative;
+    padding-bottom: 10px; 
+}
+
+/* CSS Hover Animation (Zoom + Shadow) */
+.product-card:hover {
+    transform: translateY(-5px) scale(1.01);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.product-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+.product-card .card-info {
+    padding: 15px;
+}
+
+.product-card h3 {
+    font-size: 1.4em;
+    margin-bottom: 5px;
+}
+
+.product-card p {
+    font-size: 0.9em;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.product-card .price {
+    font-family: var(--font-heading);
+    font-size: 1.5em;
+    font-weight: 700;
+    color: var(--primary-color); /* Deep Red Price */
+}
+
+
+/* Add to Cart Button on Card */
+.product-card .add-to-cart-btn {
+    display: block;
+    width: calc(100% - 30px); 
+    margin: 10px 15px 0 15px;
+    text-align: center;
+    padding: 8px;
+    background-color: var(--background-light); /* Off-White Button */
+    color: var(--secondary-color); /* Navy Text */
+    border: 1px solid var(--secondary-color); /* Navy Border */
+    border-radius: 5px;
+    font-weight: 700;
+    transition: background-color 0.3s ease;
+    cursor: pointer;
+}
+
+.product-card .add-to-cart-btn:hover {
+    background-color: var(--primary-color); /* Deep Red on Hover */
+    color: var(--text-light);
+}
+
+/* Order Cart Sidebar Styles */
+.order-cart {
+    width: 300px; 
+    min-width: 250px;
+    padding: 20px;
+    background-color: var(--text-light);
+    border-radius: 8px;
+    box-shadow: 0 4px 15px var(--shadow-card);
+    position: sticky;
+    top: 80px; /* Offset from fixed header */
+}
+
+.cart-title {
+    font-size: 1.5em;
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.cart-items-list {
+    min-height: 100px;
+    margin-bottom: 20px;
+}
+
+.empty-cart-message {
+    text-align: center;
+    color: #888;
+    font-style: italic;
+    padding-top: 30px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px dashed #eee;
+}
+
+.item-details span {
+    font-weight: 500;
+    color: var(--text-dark);
+}
+
+.item-controls button {
+    background: var(--background-light);
+    border: 1px solid #ccc;
+    color: var(--secondary-color);
+    padding: 2px 8px;
+    cursor: pointer;
+    border-radius: 3px;
+    margin: 0 5px;
+}
+
+.item-controls span {
+    font-weight: 700;
+}
+
+.cart-summary {
+    padding-top: 15px;
+    border-top: 1px solid #ddd;
+}
+
+.cart-summary p {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1em;
+    margin-bottom: 5px;
+}
+
+.cart-summary .tax {
+    font-size: 0.9em;
+    color: #666;
+}
+
+.cart-total-final {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.6em;
+    color: var(--primary-color);
+    margin: 10px 0 20px;
+}
+
+.checkout-btn {
+    width: 100%;
+    padding: 12px;
+}
+
+.checkout-btn:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* ====================================
+   5. CONTACT PAGE (contact.html)
+   ==================================== */
+.contact-page {
+    padding: 80px 5% 50px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Contact Form Styling */
+.clean-form {
+    background-color: var(--text-light);
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px var(--shadow-card);
+    margin-bottom: 40px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.clean-form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+    color: var(--secondary-color); /* Navy Blue Label */
+}
+
+.clean-form input[type="text"], 
+.clean-form input[type="email"], 
+.clean-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 1em;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.clean-form input:focus, .clean-form textarea:focus {
+    border-color: var(--primary-color); /* Deep Red focus border */
+    outline: none;
+    box-shadow: 0 0 5px rgba(130, 32, 74, 0.3);
+}
+
+/* Google Map Styling */
+.map-section {
+    text-align: center;
+}
+
+.google-map-container {
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px var(--shadow-card);
+    margin-top: 20px;
+}
+
+.map-note {
+    margin-top: 15px;
+    font-style: italic;
+    color: #666;
+}
+
+
+/* ====================================
+   6. FOOTER
+   ==================================== */
+.main-footer {
+    background-color: var(--secondary-color); /* Navy Blue Footer */
+    color: var(--background-light);
+    padding: 40px 5% 15px;
+    font-size: 0.9em;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto 30px;
+    text-align: center;
+}
+
+.footer-content h4 {
+    color: var(--primary-color); /* Deep Red Titles in Footer */
+    font-size: 1.2em;
+    margin-bottom: 10px;
+}
+
+.footer-content p, .footer-content a {
+    color: var(--background-light);
+}
+
+.footer-content a:hover {
+    color: var(--primary-color); /* Deep Red link hover */
+}
+
+.copyright {
+    text-align: center;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 0.8em;
+}
+
+
+/* ====================================
+   7. RESPONSIVENESS (Media Queries)
+   ==================================== */
+
+/* Tablet & Smaller Desktop */
+@media (max-width: 900px) {
+    /* Home Page Layout */
+    .cafe-presentation {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .cafe-presentation .text-content, .cafe-presentation .image-content {
+        flex: none; 
+        width: 100%;
+    }
+
+    .slogan {
+        font-size: 3em;
+    }
+
+    /* Menu Page Layout */
+    .menu-content-wrapper {
+        flex-direction: column;
+    }
+
+    .order-cart {
+        width: 100%;
+        position: static;
+    }
+
+    .menu-controls {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+    
+}
+
+/* Mobile Devices */
+@media (max-width: 600px) {
+    /* Header */
+    .main-header {
+        flex-direction: column;
+        text-align: center;
+        padding: 10px 5%;
+        position: static; 
+    }
+
+    main {
+        padding-top: 0; 
+    }
+
+    .logo {
+        margin-bottom: 10px;
+    }
+
+    nav a {
+        margin: 0 10px;
+        font-size: 0.9em;
+    }
+
+    /* General */
+    .hero-banner {
+        height: 60vh;
+    }
+
+    .slogan {
+        font-size: 2em;
+    }
+
+    .title, .page-title {
+        font-size: 2em;
+    }
+
+    /* Footer */
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-content > div {
+        margin-bottom: 20px;
+    }
+
+    /* Contact Page */
+    .clean-form {
+        padding: 20px;
+    }
+}

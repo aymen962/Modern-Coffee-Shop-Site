@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Blaugrana Coffee 1899</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo">Blaugrana Coffee 1899</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="contact.html" class="active">Contact</a>
+        </nav>
+    </header>
+
+    <main class="contact-page">
+        <h1 class="page-title">Contact: The Blaugrana Café</h1>
+
+        <section class="contact-form-section">
+            <form id="contact-form" class="clean-form">
+                <h2>Send Us a Message</h2>
+
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Your Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="6" required></textarea>
+                </div>
+
+                <button type="submit" class="cta-button">Send Message</button>
+            </form>
+            <p style="text-align: center; color: #888; margin-top: -30px;">(Note: This form does not submit data in this simple version.)</p>
+        </section>
+
+        <section class="map-section">
+            <h2>Find Us in Les Corts</h2>
+            <div class="google-map-container">
+                <iframe 
+                    id="google-map"
+                    src="https://maps.google.com/maps?q=Carrer%20d'Ar%C3%ADslides%20Maillol%2C%2012%2C%2008028%20Barcelona%2C%20Spain&t=&z=14&ie=UTF8&iwloc=&output=embed" 
+                    width="100%" 
+                    height="450" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy"
+                    title="Google Map showing Blaugrana Coffee 1899 near Camp Nou"
+                ></iframe>
+                <p class="map-note">We are located at Carrer d'Arístides Maillol, 12, 08028 Barcelona, just steps away from the iconic Spotify Camp Nou.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="contact-info">
+                <h4>Find Us Near Camp Nou</h4>
+                <p>Email: <a href="hello@blaugrana1899.com">hello@blaugrana1899.com</a></p>
+                <p>Phone: +216 26 931 866</p>
+            </div>
+            <div class="opening-hours">
+                <h4>Hours</h4>
+                <p>Match Days: Open 5 hours before kick-off</p>
+                <p>Non-Match Days: 8:00 AM - 7:00 PM</p>
+            </div>
+            <div class="social-links">
+                <h4>Connect</h4>
+                <a href="https://www.facebook.com/fcbarcelona/" class="social-icon">Facebook</a>
+                <a href="https://www.facebook.com/fcbarcelona/" class="social-icon">Instagram</a>
+                <a href="https://www.facebook.com/fcbarcelona/" class="social-icon">Twitter</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
